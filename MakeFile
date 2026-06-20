@@ -1,0 +1,26 @@
+CC       = gcc
+CFLAGS   = -Wall -Wextra -Iinclude -std=c11
+TARGET   = devbox
+SRCDIR   = src
+BUILDDIR = build
+
+SRCS = $(wildcard $(SRCDIR)/*.c)
+OBJS = $(SRCS:$(SRCDIR)/%.c=$(BUILDDIR)/%.o)
+
+.PHONY: all clean run
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ -lm
+	@echo "Build complete: ./$(TARGET)"
+
+$(BUILDDIR)/%.o: $(SRCDIR)/%.c
+	@mkdir -p $(BUILDDIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(BUILDDIR) $(TARGET)
+
+run: all
+	./$(TARGET)
