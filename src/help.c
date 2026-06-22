@@ -35,7 +35,7 @@ void suggest_command(const char *unknown) {
 }
 
 void help_general(void) {
-    printf(CYAN BOLD "\n── DEVBOX v1.0 Help ──────────────────────────────────\n\n" RESET);
+    printf(CYAN BOLD "\n--- DEVBOX v1.0 Help ---\n\n" RESET);
 
     printf(BOLD "Tasks:\n" RESET);
     printf("  devbox task add          Add a task\n");
@@ -97,25 +97,25 @@ void help_general(void) {
 
 void help_command(const char *cmd) {
     if (strcmp(cmd, "task") == 0) {
-        printf(CYAN BOLD "\n── task ──\n" RESET);
+        printf(CYAN BOLD "\n-- task --\n" RESET);
         printf("Purpose: Manage tasks with priority and due dates.\n\n");
         printf("Usage:\n");
         printf("  devbox task add\n  devbox task list\n");
         printf("  devbox task done <id>\n  devbox task delete <id>\n\n");
         printf("Example:\n  devbox task add\n  devbox task done 3\n\n");
     } else if (strcmp(cmd, "password") == 0) {
-        printf(CYAN BOLD "\n── password ──\n" RESET);
+        printf(CYAN BOLD "\n-- password --\n" RESET);
         printf("Purpose: Generate strong random passwords.\n\n");
         printf("Usage: devbox password <length>\n\n");
         printf("Example: devbox password 20\n\n");
         printf("Strength: <10 = WEAK, 10-15 = MEDIUM, 16+ = STRONG\n\n");
     } else if (strcmp(cmd, "focus") == 0) {
-        printf(CYAN BOLD "\n── focus ──\n" RESET);
+        printf(CYAN BOLD "\n-- focus --\n" RESET);
         printf("Purpose: Pomodoro-style focus timer.\n\n");
         printf("Usage:\n  devbox focus start <minutes>\n  devbox focus stats\n\n");
         printf("Example: devbox focus start 25\n\n");
     } else if (strcmp(cmd, "lock") == 0) {
-        printf(CYAN BOLD "\n── lock / unlock ──\n" RESET);
+        printf(CYAN BOLD "\n-- lock / unlock --\n" RESET);
         printf("Purpose: Encrypt or decrypt files with a password.\n\n");
         printf("Usage:\n  devbox lock <file>\n  devbox unlock <file.enc>\n\n");
     } else {
@@ -124,9 +124,9 @@ void help_command(const char *cmd) {
 }
 
 void show_manual(void) {
-    printf(CYAN BOLD "\n════════════════════════════════════════\n");
+    printf(CYAN BOLD "\n========================================\n");
     printf("          DEVBOX v1.0 MANUAL\n");
-    printf("════════════════════════════════════════\n\n" RESET);
+    printf("========================================\n\n" RESET);
 
     printf(BOLD "DESCRIPTION\n" RESET);
     printf("  DEVBOX is an all-in-one terminal productivity suite built in C.\n");
@@ -134,15 +134,14 @@ void show_manual(void) {
     printf("  file utilities, and project scaffolding into one CLI binary.\n\n");
 
     printf(BOLD "INTERACTIVE MODE\n" RESET);
-    printf("  Run `devbox` (no arguments) to open the interactive menu.\n\n");
+    printf("  Run devbox (no arguments) to open the interactive menu.\n\n");
 
     printf(BOLD "DATA STORAGE\n" RESET);
     printf("  All data lives in ./data/ as binary files.\n");
-    printf("  Use `devbox backup` to create a full tar.gz backup.\n\n");
+    printf("  Use devbox backup to create a full backup.\n\n");
 
     printf(BOLD "ENCRYPTION NOTE\n" RESET);
-    printf("  File locking uses XOR cipher with your password as the key.\n");
-    printf("  For stronger security, upgrade to AES (via OpenSSL).\n\n");
+    printf("  File locking uses XOR cipher with your password as the key.\n\n");
 
     printf(BOLD "EXTENDING DEVBOX\n" RESET);
     printf("  1. Create src/mymod.c and include/mymod.h\n");

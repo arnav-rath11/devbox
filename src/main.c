@@ -149,7 +149,7 @@ int main(int argc, char *argv[]) {
     }
 
     else if (strcmp(cmd, "settings") == 0) {
-        printf(CYAN BOLD "\n── Settings ──\n" RESET);
+        printf(CYAN BOLD "\n-- Settings --\n" RESET);
         printf("Settings module coming in v1.1.\n\n");
     }
 
@@ -166,23 +166,23 @@ static void interactive_menu(void) {
     int choice;
     do {
         printf(CYAN BOLD);
-        printf("╔══════════════════════════════╗\n");
-        printf("║        DEVBOX v1.0           ║\n");
-        printf("╠══════════════════════════════╣\n");
+        printf("+==============================+\n");
+        printf("|        DEVBOX v1.0           |\n");
+        printf("+==============================+\n");
         printf(RESET);
-        printf("║  1.  Dashboard               ║\n");
-        printf("║  2.  Tasks                   ║\n");
-        printf("║  3.  Notes                   ║\n");
-        printf("║  4.  Focus Timer             ║\n");
-        printf("║  5.  Password Generator      ║\n");
-        printf("║  6.  File Locker             ║\n");
-        printf("║  7.  File Statistics         ║\n");
-        printf("║  8.  Developer Tools         ║\n");
-        printf("║  9.  Project Generator       ║\n");
-        printf("║ 10.  Analytics               ║\n");
-        printf("║ 11.  Help                    ║\n");
-        printf("║ 12.  Exit                    ║\n");
-        printf(CYAN BOLD "╚══════════════════════════════╝\n" RESET);
+        printf("|  1.  Dashboard               |\n");
+        printf("|  2.  Tasks                   |\n");
+        printf("|  3.  Notes                   |\n");
+        printf("|  4.  Focus Timer             |\n");
+        printf("|  5.  Password Generator      |\n");
+        printf("|  6.  File Locker             |\n");
+        printf("|  7.  File Statistics         |\n");
+        printf("|  8.  Developer Tools         |\n");
+        printf("|  9.  Project Generator       |\n");
+        printf("| 10.  Analytics               |\n");
+        printf("| 11.  Help                    |\n");
+        printf("| 12.  Exit                    |\n");
+        printf(CYAN BOLD "+==============================+\n" RESET);
         printf(YELLOW "Select: " RESET);
         scanf("%d", &choice); getchar();
 

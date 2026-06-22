@@ -30,7 +30,9 @@ void json_format(const char *path) {
             } else if (c != ' ' && c != '\n' && c != '\t') {
                 putchar(c);
             }
-        } else { putchar(c); }
+        } else {
+            putchar(c);
+        }
     }
     putchar('\n');
     fclose(f);
@@ -44,9 +46,12 @@ void base64_encode_file(const char *path) {
     if (!f) { printf(RED "Cannot open: %s\n" RESET, path); return; }
 
     printf(BOLD "\nBase64 Encoded:\n\n" RESET);
-    unsigned char buf[3]; int n, col = 0;
+    unsigned char buf[3];
+    int n, col = 0;
     while ((n = fread(buf, 1, 3, f)) > 0) {
-        unsigned int v = buf[0] << 16 | (n > 1 ? buf[1] : 0) << 8 | (n > 2 ? buf[2] : 0);
+        unsigned int v = buf[0] << 16
+                       | (n > 1 ? buf[1] : 0) << 8
+                       | (n > 2 ? buf[2] : 0);
         putchar(b64chars[(v >> 18) & 63]);
         putchar(b64chars[(v >> 12) & 63]);
         putchar(n > 1 ? b64chars[(v >> 6) & 63] : '=');
@@ -73,7 +78,8 @@ void generate_uuid(void) {
 void time_convert(const char *arg) {
     if (strcmp(arg, "now") == 0) {
         time_t t = time(NULL);
-        char buf[32]; get_current_time(buf, sizeof(buf));
+        char buf[32];
+        get_current_time(buf, sizeof(buf));
         printf(CYAN "\nCurrent Time  : " RESET "%s\n", buf);
         printf(CYAN "Unix Timestamp: " RESET "%ld\n\n", (long)t);
     } else {
@@ -81,12 +87,12 @@ void time_convert(const char *arg) {
         time_t t = (time_t)ts;
         char buf[64];
         strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S UTC", gmtime(&t));
-        printf(CYAN "\nUnix %ld → " RESET "%s\n\n", ts, buf);
+        printf(CYAN "\nUnix %ld -> " RESET "%s\n\n", ts, buf);
     }
 }
 
 void calculator(void) {
-    printf(BOLD CYAN "\n── DEVBOX Calculator ──\n" RESET);
+    printf(BOLD CYAN "\n-- DEVBOX Calculator --\n" RESET);
     printf("Operators: + - * / %% ^ (power) | q to quit\n\n");
 
     char line[256];
@@ -95,50 +101,83 @@ void calculator(void) {
         fgets(line, sizeof(line), stdin);
         if (line[0] == 'q') break;
 
-        double a, b; char op;
+        double a, b;
+        char op;
         if (sscanf(line, "%lf %c %lf", &a, &op, &b) != 3) {
-            printf(RED "Invalid expression.\n" RESET); continue;
+            printf(RED "Invalid. Example: 10 + 5\n" RESET);
+            continue;
         }
-        double result = 0; int ok = 1;
+
+        double result = 0;
+        int ok = 1;
+
         switch (op) {
             case '+': result = a + b; break;
             case '-': result = a - b; break;
             case '*': result = a * b; break;
             case '/':
-                if (b == 0) { printf(RED "Div by zero.\n" RESET); ok = 0; }
-                else result = a / b; break;
-            case '%': result = (int)a % (int)b; break;
-            case '^': { double r = 1; for (int i = 0; i < (int)b; i++) r *= a; result = r; } break;
-            default: printf(RED "Unknown operator.\n" RESET); ok = 0;
+                if (b == 0) {
+                    printf(RED "Div by zero.\n" RESET);
+                    ok = 0;
+                } else {
+                    result = a / b;
+                }
+                break;
+            case '%':
+                result = (double)((int)a % (int)b);
+                break;
+            case '^': {
+                double r = 1;
+                for (int i = 0; i < (int)b; i++) r *= a;
+                result = r;
+                break;
+            }
+            default:
+                printf(RED "Unknown operator.\n" RESET);
+                ok = 0;
         }
+
         if (ok) printf(GREEN "= %.6g\n\n" RESET, result);
     }
 }
 
 void unit_converter(void) {
-    printf(BOLD CYAN "\n── Unit Converter ──\n" RESET);
-    printf("1. Length (km → miles)\n2. Weight (kg → lbs)\n"
-           "3. Temperature (°C → °F)\n4. Storage (MB → GB)\n");
+    printf(BOLD CYAN "\n-- Unit Converter --\n" RESET);
+    printf("1. Length  (km  -> miles)\n");
+    printf("2. Weight  (kg  -> lbs)\n");
+    printf("3. Temp    (C   -> F)\n");
+    printf("4. Storage (MB  -> GB)\n");
     printf("Choose (1-4): ");
-    int ch; scanf("%d", &ch); getchar();
+
+    int ch;
+    scanf("%d", &ch);
+    getchar();
     double val;
 
     switch (ch) {
         case 1:
-            printf("km: "); scanf("%lf", &val); getchar();
-            printf(GREEN "%.4g km = %.4g miles\n" RESET, val, val * 0.621371); break;
+            printf("Enter km: ");
+            scanf("%lf", &val); getchar();
+            printf(GREEN "%.4g km = %.4g miles\n\n" RESET, val, val * 0.621371);
+            break;
         case 2:
-            printf("kg: "); scanf("%lf", &val); getchar();
-            printf(GREEN "%.4g kg = %.4g lbs\n" RESET, val, val * 2.20462); break;
+            printf("Enter kg: ");
+            scanf("%lf", &val); getchar();
+            printf(GREEN "%.4g kg = %.4g lbs\n\n" RESET, val, val * 2.20462);
+            break;
         case 3:
-            printf("°C: "); scanf("%lf", &val); getchar();
-            printf(GREEN "%.4g °C = %.4g °F\n" RESET, val, val * 9.0/5.0 + 32); break;
+            printf("Enter C: ");
+            scanf("%lf", &val); getchar();
+            printf(GREEN "%.4g C = %.4g F\n\n" RESET, val, val * 9.0 / 5.0 + 32);
+            break;
         case 4:
-            printf("MB: "); scanf("%lf", &val); getchar();
-            printf(GREEN "%.4g MB = %.4g GB\n" RESET, val, val / 1024.0); break;
-        default: printf(YELLOW "Invalid choice.\n" RESET);
+            printf("Enter MB: ");
+            scanf("%lf", &val); getchar();
+            printf(GREEN "%.4g MB = %.4g GB\n\n" RESET, val, val / 1024.0);
+            break;
+        default:
+            printf(YELLOW "Invalid choice.\n" RESET);
     }
-    putchar('\n');
 }
 
 void color_preview(const char *hex) {
@@ -146,6 +185,6 @@ void color_preview(const char *hex) {
     if (hex[0] == '#') hex++;
     if (strlen(hex) >= 6)
         sscanf(hex, "%02x%02x%02x", &r, &g, &b);
-    printf("\nColor #%02X%02X%02X → ", r, g, b);
+    printf("\nColor #%02X%02X%02X -> ", r, g, b);
     printf("\033[48;2;%u;%u;%um     \033[0m\n\n", r, g, b);
-}
+} 

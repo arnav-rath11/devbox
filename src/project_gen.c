@@ -1,13 +1,10 @@
 #include "../include/project_gen.h"
 #include "../include/common.h"
-#include <sys/stat.h>
 
 static void make_dir(const char *path) {
-#ifdef _WIN32
-    _mkdir(path);
-#else
-    mkdir(path, 0755);
-#endif
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd), "if not exist \"%s\" mkdir \"%s\"", path, path);
+    system(cmd);
 }
 
 static void touch(const char *path, const char *content) {

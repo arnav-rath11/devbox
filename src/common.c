@@ -1,12 +1,11 @@
 #include "../include/common.h"
-#include <sys/stat.h>
 
 void print_banner(void) {
     printf(CYAN BOLD);
-    printf("╔══════════════════════════════════╗\n");
-    printf("║        DEVBOX v1.0               ║\n");
-    printf("║  Developer Productivity Toolbox  ║\n");
-    printf("╚══════════════════════════════════╝\n");
+    printf("+=================================+\n");
+    printf("|        DEVBOX v1.0              |\n");
+    printf("|  Developer Productivity Toolbox |\n");
+    printf("+=================================+\n");
     printf(RESET);
 }
 
@@ -17,11 +16,7 @@ void get_current_time(char *buf, size_t sz) {
 }
 
 void ensure_data_dir(void) {
-#ifdef _WIN32
-    _mkdir(DATA_DIR);
-#else
-    mkdir(DATA_DIR, 0755);
-#endif
+    system("if not exist data mkdir data");
 }
 
 void log_command(const char *cmd) {
